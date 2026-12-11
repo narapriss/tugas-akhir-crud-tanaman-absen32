@@ -1,0 +1,22 @@
+<?php
+include 'config/koneksi.php';
+cek_login();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    kembali();
+}
+
+cek_csrf();
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+
+if ($id && $id > 0) {
+    $stmt = mysqli_prepare($koneksi, "DELETE FROM tb_tanaman WHERE id_tanaman = ?");
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    if (mysqli_stmt_execute($stmt)) {
+        set_pesan("Data tanaman berhasil dihapus!");
+    } else {
+        set_pesan("Gagal menghapus data!", "danger");
+    }
+}
+kembali("index.php");
+?>
